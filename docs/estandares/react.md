@@ -27,19 +27,22 @@ src/
   App.tsx       arma la pantalla
 ```
 
-- Solo componentes funcionales. Sin clases.
+- Solo componentes funcionales con *named exports* (`export function MiComponente`). Sin clases ni `export default` en componentes.
 - El componente recibe datos por props; no hace `fetch` directo (eso va en un hook).
 - Lógica pura (cálculos) fuera del componente, en funciones testeables.
+- Usar HTML semántico y accesibilidad básica (`<article>`, `<time>`, `aria-label` cuando corresponda).
+- Evitar estilos inline (`style={{ ... }}`); usar clases CSS.
 - Sin estado global ni librerías nuevas.
 
 ## Límites propios
 
-- Componente: máximo 60 líneas de JSX + lógica.
-- Props: máximo 5. Más → agrupar en un objeto tipado.
+- Componente: máximo 80 líneas de JSX + lógica.
+- Props: máximo 4. Más → agrupar en un objeto tipado.
 
 ## TypeScript
 
 - `strict` activo. Prohibido `any`; usar `unknown` y estrechar.
+- Tipar las props con `interface <Componente>Props` y propiedades `readonly`.
 - `import type` para tipos.
 - Listas con `key` estable (`id`, nunca el índice).
 
