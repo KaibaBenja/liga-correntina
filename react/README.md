@@ -10,3 +10,9 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev`
+
+## Implementación
+
+- `TarjetaPartido` muestra cada partido en un `<article>` con fecha, nombres completos (fallback al `id`), marcador (`golesLocal - golesVisitante` o `vs`), ganador destacado en `<strong>` con clase `ganador`, y estado (`Ganó <Nombre>`, `Empate` o `Sin jugar`).
+- `App.tsx` renderiza todas las tarjetas de `partidos.json` en la sección `Partidos`.
+- Tests unitarios: `npm test` | E2E: `npm run e2e`.
