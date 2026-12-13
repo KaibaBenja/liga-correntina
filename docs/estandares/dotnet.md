@@ -29,14 +29,17 @@ tests/Liga.Api.Tests/
 
 - Minimal API. Cada recurso expone `MapEquipos(this WebApplication app)`.
 - `Program.cs` solo arma y registra; no tiene lógica.
+- Usar *file-scoped namespaces* (`namespace Liga.Api.Modelos;`).
 - Modelos como `record` inmutables.
 - Nullable activo: `int?` para goles de partidos sin jugar, nunca `-1`.
+- Validaciones de entrada en funciones puras separadas del endpoint.
+- Códigos HTTP explícitos: `201 Created` al crear, `400 Bad Request` para errores de validación y `404 Not Found` cuando no existe un recurso, devolviendo errores en español en formato JSON `{ "error": "..." }`.
 - Sin dependencias NuGet nuevas.
 
 ## Límites propios
 
-- Endpoint (lambda o método): máximo 15 líneas.
-- Clase: máximo 120 líneas.
+- Endpoint (lambda o método): máximo 20 líneas.
+- Clase: máximo 100 líneas.
 
 ## Tests
 
