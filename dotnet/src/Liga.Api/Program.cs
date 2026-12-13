@@ -1,3 +1,5 @@
+using Liga.Api.Endpoints;
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
@@ -31,6 +33,7 @@ List<Partido> partidos =
 ];
 
 app.MapGet("/equipos", () => equipos);
+app.MapPartidos(equipos, partidos);
 
 app.Run();
 

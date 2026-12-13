@@ -24,3 +24,9 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `dotnet run --project src/Liga.Api` (puerto 5080)
+
+## Implementación
+
+- `POST /partidos` valida fecha, equipos existentes/distintos y goles (`>= 0`), genera el `id` incremental y devuelve `201 Created` (o `400 Bad Request` con `{ "error": "..." }`).
+- `GET /equipos/{id}/partidos` devuelve los partidos del equipo ordenados por `fecha` e `id` (`200 OK`, o `404 Not Found` con `{ "error": "Equipo no encontrado" }`).
+- Tests unitarios: `dotnet test --filter "Category!=E2E"` | E2E: `dotnet test --filter "Category=E2E"`.
